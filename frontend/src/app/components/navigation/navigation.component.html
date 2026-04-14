@@ -1,0 +1,63 @@
+<mat-toolbar color="primary" class="app-header">
+  <mat-toolbar-row>
+    <button mat-icon-button (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    
+    <span class="app-title">Sistema de Gestión</span>
+    
+    <span class="spacer"></span>
+    
+    <div *ngIf="currentUser" class="user-info">
+      <span class="user-name">{{ userDisplayName }}</span>
+      <span class="user-role">{{ userRole }}</span>
+      
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon>
+          <span>Mi Perfil</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Cerrar Sesión</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-sidenav-container class="nav-container">
+  <mat-sidenav #sidenav mode="side" opened class="nav-sidenav">
+    <mat-nav-list>
+      <mat-list-item routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </mat-list-item>
+      
+      <mat-list-item routerLink="/employees" routerLinkActive="active" *ngIf="canManageEmployees()">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Empleados</span>
+      </mat-list-item>
+      
+      <mat-list-item routerLink="/tasks" routerLinkActive="active">
+        <mat-icon matListItemIcon>assignment</mat-icon>
+        <span matListItemTitle>Tareas</span>
+      </mat-list-item>
+      
+      <mat-divider></mat-divider>
+      
+      <mat-list-item routerLink="/profile" routerLinkActive="active">
+        <mat-icon matListItemIcon>person</mat-icon>
+        <span matListItemTitle>Mi Perfil</span>
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-sidenav>
+  
+  <mat-sidenav-content class="nav-content">
+    <!-- Content will be rendered by router outlet -->
+  </mat-sidenav-content>
+</mat-sidenav-container>

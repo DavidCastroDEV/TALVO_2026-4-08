@@ -1,0 +1,186 @@
+<div class="dashboard-container">
+  <!-- Header with refresh button -->
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Dashboard</h1>
+    <button mat-raised-button color="primary" (click)="refreshData()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon>
+      Actualizar
+    </button>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    <p>Cargando datos...</p>
+  </div>
+
+  <!-- Dashboard content -->
+  <div *ngIf="!isLoading && dashboardStats" class="dashboard-content">
+    <!-- Stats Cards -->
+    <mat-grid-list cols="1" cols-sm="2" cols-md="4" rowHeight="120" class="stats-grid">
+      <!-- Total Employees -->
+      <mat-grid-tile>
+        <mat-card class="stat-card">
+          <div class="stat-content">
+            <div class="stat-icon employees">
+              <mat-icon>people</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboardStats.employees.total }}</h3>
+              <p>Total Empleados</p>
+            </div>
+          </div>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Active Employees -->
+      <mat-grid-tile>
+        <mat-card class="stat-card">
+          <div class="stat-content">
+            <div class="stat-icon active">
+              <mat-icon>person_check</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ getStatusCount(dashboardStats.employees.by_status, 'active') }}</h3>
+              <p>Empleados Activos</p>
+            </div>
+          </div>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Total Tasks -->
+      <mat-grid-tile>
+        <mat-card class="stat-card">
+          <div class="stat-content">
+            <div class="stat-icon tasks">
+              <mat-icon>assignment</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ dashboardStats.tasks.total }}</h3>
+              <p>Total Tareas</p>
+            </div>
+          </div>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Completed Tasks -->
+      <mat-grid-tile>
+        <mat-card class="stat-card">
+          <div class="stat-content">
+            <div class="stat-icon completed">
+              <mat-icon>check_circle</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ getStatusCount(dashboardStats.tasks.by_status, 'completed') }}</h3>
+              <p>Tareas Completadas</p>
+            </div>
+          </div>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+
+    <!-- Statistics Section -->
+    <div class="charts-section">
+      <mat-grid-list cols="1" cols-md="2" rowHeight="300">
+        <!-- Employee Statistics -->
+        <mat-grid-tile>
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>Estadísticas de Empleados</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="stats-list">
+                <div class="stat-item">
+                  <span class="stat-label">Contrataciones recientes (30 días):</span>
+                  <span class="stat-value">{{ dashboardStats.employees.recent_hires }}</span>
+                </div>
+                <div class="stat-item" *ngFor="let dept of dashboardStats.employees.by_department">
+                  <span class="stat-label">{{ dept.name }}:</span>
+                  <span class="stat-value">{{ dept.count }}</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </mat-grid-tile>
+
+        <!-- Task Statistics -->
+        <mat-grid-tile>
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>Estadísticas de Tareas</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="stats-list">
+                <div class="stat-item">
+                  <span class="stat-label">Tareas vencidas:</span>
+                  <span class="stat-value">{{ dashboardStats.tasks.overdue }}</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Completadas este mes:</span>
+                  <span class="stat-value">{{ dashboardStats.tasks.completed_this_month }}</span>
+                </div>
+                <div class="stat-item" *ngFor="let status of dashboardStats.tasks.by_status">
+                  <span class="stat-label">{{ status.status }}:</span>
+                  <span class="stat-value">{{ status.count }}</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+
+    <!-- Recent Activities -->
+    <mat-card class="recent-activities-card" *ngIf="recentActivities">
+      <mat-card-header>
+        <mat-card-title>Actividades Recientes</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activities-grid">
+          <!-- Recent Tasks -->
+          <div class="activity-section">
+            <h3>Tareas Recientes</h3>
+            <div class="activity-list">
+              <div *ngFor="let task of recentActivities.recent_tasks" class="activity-item">
+                <div class="activity-icon">
+                  <mat-icon>assignment</mat-icon>
+                </div>
+                <div class="activity-content">
+                  <h4>{{ task.title }}</h4>
+                  <p>{{ task.assigned_to_name }} {{ task.assigned_to_last_name }}</p>
+                  <div class="activity-status">
+                    <span class="status-badge" [style.color]="getTaskStatusColor(task.status)">
+                      {{ task.status }}
+                    </span>
+                    <span class="priority-badge" [style.color]="getTaskPriorityColor(task.priority)">
+                      {{ task.priority }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Employees -->
+          <div class="activity-section">
+            <h3>Empleados Recientes</h3>
+            <div class="activity-list">
+              <div *ngFor="let employee of recentActivities.recent_employees" class="activity-item">
+                <div class="activity-icon">
+                  <mat-icon>person</mat-icon>
+                </div>
+                <div class="activity-content">
+                  <h4>{{ employee.first_name }} {{ employee.last_name }}</h4>
+                  <p>{{ employee.position || 'Sin posición' }}</p>
+                  <span class="status-badge" [style.color]="getEmployeeStatusColor(employee.status)">
+                    {{ employee.status }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin-left: 16px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  .user-name {
+    font-weight: 500;
+    color: white;
+  }
+  
+  .user-role {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+}
+
+.nav-container {
+  height: calc(100vh - 64px);
+  margin-top: 64px;
+}
+
+.nav-sidenav {
+  width: 250px;
+  background-color: #f5f5f5;
+  border-right: 1px solid #e0e0e0;
+  
+  .active {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    
+    mat-icon {
+      color: #1976d2;
+    }
+  }
+}
+
+.nav-content {
+  padding: 0;
+  background-color: #fafafa;
+}
+
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 16px;
+  }
+  
+  .user-info {
+    .user-name {
+      display: none;
+    }
+    
+    .user-role {
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+  }
+  
+  .nav-sidenav {
+    width: 200px;
+  }
+}

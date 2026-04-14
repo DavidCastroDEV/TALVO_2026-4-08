@@ -1,0 +1,103 @@
+<div class="tasks-container">
+  <div class="tasks-header">
+    <h1 class="page-title">Gestión de Tareas</h1>
+    <button mat-raised-button color="primary" (click)="addTask()">
+      <mat-icon>add</mat-icon>
+      Nueva Tarea
+    </button>
+  </div>
+
+  <mat-card class="tasks-card">
+    <mat-card-header>
+      <mat-card-title>Lista de Tareas</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-container">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+        <p>Cargando tareas...</p>
+      </div>
+
+      <div *ngIf="!isLoading && tasks.length === 0" class="empty-state">
+        <mat-icon class="empty-icon">assignment</mat-icon>
+        <h3>No hay tareas registradas</h3>
+        <p>Comienza agregando tu primera tarea</p>
+        <button mat-raised-button color="primary" (click)="addTask()">
+          <mat-icon>add</mat-icon>
+          Agregar Tarea
+        </button>
+      </div>
+
+      <div *ngIf="!isLoading && tasks.length > 0" class="table-container">
+        <table mat-table [dataSource]="tasks" class="tasks-table">
+          <!-- ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let task">{{ task.id }}</td>
+          </ng-container>
+
+          <!-- Title Column -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Título</th>
+            <td mat-cell *matCellDef="let task">
+              <div class="task-title">{{ task.title }}</div>
+              <div class="task-description">{{ task.description }}</div>
+            </td>
+          </ng-container>
+
+          <!-- Assigned To Column -->
+          <ng-container matColumnDef="assigned_to">
+            <th mat-header-cell *matHeaderCellDef>Asignado a</th>
+            <td mat-cell *matCellDef="let task">
+              {{ task.assigned_to_name }} {{ task.assigned_to_last_name }}
+            </td>
+          </ng-container>
+
+          <!-- Priority Column -->
+          <ng-container matColumnDef="priority">
+            <th mat-header-cell *matHeaderCellDef>Prioridad</th>
+            <td mat-cell *matCellDef="let task">
+              <span class="priority-badge" [style.color]="getPriorityColor(task.priority)">
+                {{ getPriorityText(task.priority) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let task">
+              <span class="status-badge" [style.color]="getStatusColor(task.status)">
+                {{ getStatusText(task.status) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Due Date Column -->
+          <ng-container matColumnDef="due_date">
+            <th mat-header-cell *matHeaderCellDef>Fecha Límite</th>
+            <td mat-cell *matCellDef="let task">{{ task.due_date }}</td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let task">
+              <button mat-icon-button color="primary" [routerLink]="['/tasks', task.id]">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button color="accent" (click)="editTask(task)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteTask(task)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
