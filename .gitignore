@@ -1,22 +1,100 @@
-# Dependencias
+# ============================================
+# DEPENDENCIAS
+# ============================================
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
+yarn.lock
 
-# Build outputs
+# ============================================
+# BUILD OUTPUTS
+# ============================================
 dist/
 build/
+tmp/
+temp/
+*.tmp
 
-# IDE
+# ============================================
+# ANGULAR SPECIFIC
+# ============================================
+# Angular cache (CRITICO - causa del error anterior)
+.angular/
+.angular/cache/
+
+# Angular build outputs
+frontend/dist/
+frontend/.angular/
+
+# ============================================
+# IDE Y EDITORES
+# ============================================
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Environment files
+# ============================================
+# ENVIRONMENT FILES
+# ============================================
 .env
 .env.local
 .env.*.local
+.env.development
+.env.production
+.env.test
 
-# Logs
+# ============================================
+# LOGS
+# ============================================
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+
+# ============================================
+# TESTING
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ============================================
+# DATABASE
+# ============================================
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================
+# MISCELLANEOUS
+# ============================================
+*.bak
+*.backup
+.cache/
+.parcel-cache/
+
+# ============================================
+# SISTEMA OPERATIVO
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+
+# Linux
+*~
+.nfs*
